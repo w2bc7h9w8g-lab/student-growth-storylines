@@ -1,0 +1,10 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { PenLine, Layers, GitCommitVertical, FileCheck } from "lucide-react";
+import { PageHeader, Panel } from "@/components/journey/bits";
+export const Route = createFileRoute("/sobre")({
+  head: () => ({ meta: [{ title: "Como funciona — Journey" }, { name: "description", content: "Fluxo e princípios do Journey." }, { property: "og:title", content: "Como funciona — Journey" }, { property: "og:description", content: "Fluxo e princípios do Journey." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
+  component: () => (<div><PageHeader eyebrow="Sobre o Journey" title="Como funciona" description="Cada aluno tem uma trajetória única. O Journey transforma observações cotidianas em uma visão contínua, contextualizada e individual do desenvolvimento — valorizando evidências, conquistas e próximos passos." />
+    <div className="grid gap-4 md:grid-cols-4">{[[PenLine, "Professor registra", "Observações curtas e objetivas no dia a dia."], [Layers, "Sistema organiza", "Por dimensão e competência."], [GitCommitVertical, "Timeline reúne", "Evidências ao longo de todo o ano."], [FileCheck, "Coordenação revisa", "E o relatório anual é gerado."]].map(([I, t, d], i) => { const Icon = I as typeof PenLine; return <Panel key={i}><Icon className="h-6 w-6 text-accent-strong" /><p className="mt-3 text-xs text-muted-foreground">Etapa {i + 1}</p><p className="font-semibold text-foreground">{t as string}</p><p className="mt-1 text-sm text-muted-foreground">{d as string}</p></Panel>; })}</div>
+    <div className="mt-6 grid gap-4 md:grid-cols-5">{["Individualidade", "Continuidade", "Evidências", "Privacidade", "Revisão humana"].map((p) => <div key={p} className="rounded-xl border border-border bg-card p-4 text-center font-medium text-foreground">{p}</div>)}</div>
+    <div className="mt-6 rounded-2xl bg-gradient-hero p-6 text-primary-foreground">A IA apoia a organização e a síntese dos registros. Ela não avalia autonomamente o aluno nem substitui o julgamento profissional do professor.</div></div>),
+});
