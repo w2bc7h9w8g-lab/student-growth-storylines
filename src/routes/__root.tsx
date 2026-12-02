@@ -84,14 +84,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Journey — Student Development" },
+      { title: "Journey | Escola Americana de Petrópolis" },
       { name: "description", content: "Acompanhamento contínuo do desenvolvimento individual de alunos, baseado em evidências." },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Journey — Student Development" },
+      { name: "author", content: "Escola Americana de Petrópolis" },
+      { property: "og:title", content: "Journey | Escola Americana de Petrópolis" },
       { property: "og:description", content: "Acompanhamento contínuo do desenvolvimento individual de alunos, baseado em evidências." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
