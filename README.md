@@ -111,3 +111,18 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+
+## Working agreements
+
+- Keep demonstration data fictional; never commit identifiable student information.
+- Treat observations as contextual evidence, not as grades, diagnoses, or definitive judgments.
+- Keep AI-generated summaries subject to educator review before any family-facing use.
+- Prefer small, documented changes so the project remains easy to review and maintain.
+
+## Initial development priorities
+
+1. Review the existing screens and core navigation.
+2. Validate the observation-entry flow and timeline updates.
+3. Define the data model for students, observations, dimensions, and competencies.
+4. Plan authentication and role-based access before introducing real student records.
