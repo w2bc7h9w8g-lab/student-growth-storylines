@@ -1,6 +1,6 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
-import { BookOpenCheck, Compass, FileText, Info, LayoutDashboard, Menu, PenLine, RotateCcw, ShieldAlert, Sparkles, Users, X, Network } from "lucide-react";
+import { BookOpenCheck, FileText, Info, LayoutDashboard, Menu, PenLine, RotateCcw, ShieldAlert, Sparkles, Users, X, Network } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { useJourney } from "@/lib/journey-store";
@@ -18,10 +18,13 @@ const NAV = [
 function Brand() {
   return (
     <div className="flex items-center gap-3">
-      <div className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-brand shadow-elegant"><Compass className="h-5 w-5 text-primary-foreground" /></div>
-      <div className="leading-tight">
-        <p className="font-display text-lg font-semibold tracking-[0.2em] text-sidebar-foreground">JOURNEY</p>
-        <p className="text-[11px] text-sidebar-foreground/60">Student Development Platform</p>
+      <div className="grid h-11 w-10 shrink-0 place-items-center rounded-t-xl rounded-b-2xl border border-sidebar-primary/60 bg-sidebar-accent shadow-elegant">
+        <span className="font-display text-[11px] font-bold tracking-tight text-sidebar-primary">EAP</span>
+      </div>
+      <div className="min-w-0 leading-tight">
+        <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-sidebar-foreground/75">Escola Americana</p>
+        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-sidebar-foreground">de Petrópolis</p>
+        <p className="mt-1 text-[10px] font-medium tracking-[0.18em] text-sidebar-primary">JOURNEY · STUDENT DEVELOPMENT</p>
       </div>
     </div>
   );
