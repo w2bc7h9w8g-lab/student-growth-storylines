@@ -6,9 +6,10 @@ import { DIMENSIONS, TEACHERS, competencyName, followUp, formatDate, studentById
 import { Avatar, DimensionBadge, EmptyState, NativeSelect, Panel, StatusBadge } from "@/components/journey/bits";
 import { CompetencyGrid, IndicatorNotice } from "@/components/journey/Competencies";
 import { ReportView } from "@/components/journey/Report";
+import { StudentObservations } from "@/components/journey/StudentObservations";
 import { cn } from "@/lib/utils";
 
-const TABS = [{ id: "visao", label: "Visão geral" }, { id: "timeline", label: "Linha do tempo" }, { id: "competencias", label: "Competências" }, { id: "relatorio", label: "Relatório anual" }];
+const TABS = [{ id: "visao", label: "Visão geral" }, { id: "timeline", label: "Linha do tempo" }, { id: "competencias", label: "Competências" }, { id: "observacoes", label: "Observações" }, { id: "relatorio", label: "Relatório anual" }];
 
 export const Route = createFileRoute("/alunos/$id")({
   validateSearch: (s: Record<string, unknown>): { tab?: string } => (typeof s["tab"] === "string" ? { tab: s["tab"] } : {}),
@@ -22,7 +23,7 @@ export const Route = createFileRoute("/alunos/$id")({
 function Profile() {
   const { id } = Route.useParams();
   const { tab = "visao" } = Route.useSearch();
-  const { records } = useJourney();
+  const { records, observations, addObservation } = useJourney();
   const st = studentById(id)!;
   const rs = records.filter((r) => r.studentId === id);
   const [dim, setDim] = useState("todas"); const [teacher, setTeacher] = useState("todos"); const [sem, setSem] = useState("ano");
@@ -82,6 +83,7 @@ function Profile() {
         </div>
       )}
       {tab === "competencias" && <div className="space-y-4"><IndicatorNotice /><CompetencyGrid records={rs} /></div>}
+      {tab === "observacoes" && <StudentObservations studentId={id} observations={observations} addObservation={addObservation} />}
       {tab === "relatorio" && <ReportView studentId={id} records={records} />}
     </div>
   );
